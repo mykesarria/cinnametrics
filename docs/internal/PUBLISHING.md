@@ -19,7 +19,7 @@ são excluídas dessa variante. Os outros ZIPs são para instalação manual e f
 `files/cinnametrics@mykesarria/icon.png`; sua fonte é `artwork/icon.svg`.
 
 O empacotador deixa fora do ZIP de Spices os `.mo`, a pasta `tools/` (uso de
-desenvolvimento) e as notas internas de `docs/` (`INTERNAL_DOCS` em `scripts/package.py`).
+desenvolvimento) e a pasta `docs/internal/` inteira. Em `docs/` ficam só os documentos públicos.
 
 ## Capturas
 
@@ -30,7 +30,7 @@ desenvolvimento) e as notas internas de `docs/` (`INTERNAL_DOCS` em `scripts/pac
 
 ## Envio pela conta mykesarria
 
-O título e a descrição em inglês estão em `docs/SPICES-PR.txt`.
+O título e a descrição em inglês estão em [SPICES-PR.txt](SPICES-PR.txt).
 
 ### Pendências antes do envio
 

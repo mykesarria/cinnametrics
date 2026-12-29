@@ -14,8 +14,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parent.parent
 EXCLUDE = {".git", ".agents", ".codex", ".aws", "node_modules", "build", "dist", "__pycache__"}
 # Working notes and developer helpers that Spices reviewers and users do not need.
-INTERNAL_DOCS = {"BASELINE.md", "PUBLISHING.md", "REFERENCES.md", "RELEASE-CANDIDATE-AUDIT.md",
-                 "SPICES-PR.txt", "TESTING.md", "TEST-RESULTS.txt", "UX-0.5.0.md"}
+INTERNAL_DOCS = ("docs", "internal")
 SPICES_EXCLUDED_SCRIPTS = {"install.sh", "package.py", "soak-monitor.py"}
 DEFAULT_SOURCE_DATE_EPOCH = 946684800  # 2000-01-01 UTC; stable when the environment does not provide one.
 
@@ -40,7 +39,7 @@ def archive(destination: Path, base: Path, prefix: str, *, spices: bool = False)
                 continue
             if spices and path.suffix == ".mo":
                 continue  # Spices compiles and installs the submitted PO catalogs.
-            if spices and (relative.parts[0] == "docs" and path.name in INTERNAL_DOCS
+            if spices and (relative.parts[:2] == INTERNAL_DOCS
                            or relative.parts[0] == "scripts" and path.name in SPICES_EXCLUDED_SCRIPTS
                            or relative.parts[0] == "files" and "tools" in relative.parts):
                 continue

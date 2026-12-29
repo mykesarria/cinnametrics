@@ -1,6 +1,6 @@
 # Auditoria da candidata 0.8.14 — 2026-09-23
 
-> Registro histórico anterior à preparação para Spices. O UUID público agora é `cinnametrics@mykesarria`; veja `PUBLISHING.md`.
+> Registro histórico anterior à preparação para Spices. O UUID público agora é `cinnametrics@mykesarria`; veja [PUBLISHING.md](../PUBLISHING.md).
 
 ## Resultado
 
