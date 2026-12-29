@@ -1,0 +1,7 @@
+{
+  "uuid": "cinnametrics@mykesarria",
+  "name": "CinnaMetrics",
+  "description": "Dynamic CPU, RAM, GPU, battery, storage, network and Linux hwmon metrics with user-selectable order, formats and icons.",
+  "max-instances": -1,
+  "version": "0.9.0"
+}

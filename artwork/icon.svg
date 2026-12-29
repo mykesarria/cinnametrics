@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- SPDX-License-Identifier: GPL-3.0-or-later; original CinnaMetrics artwork. -->
+  <rect x="4" y="4" width="120" height="120" rx="26" fill="#517b35"/>
+  <path d="M26 78h20l12-34 15 49 12-26h17" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

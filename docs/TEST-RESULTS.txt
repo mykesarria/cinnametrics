@@ -1,0 +1,103 @@
+# Nested popup scrolling and alignment - 2026-10-19
+
+TypeScript 5.8.3: both project configurations compiled with no diagnostics.
+278 JavaScript/TypeScript tests PASS; 40 Python preferences tests PASS.
+Translation check/compilation PASS. Compiled applet JavaScript syntax PASS.
+The new integration regression opens a two-level DELL battery branch and
+checks wheel/touchpad event propagation to the single root scroll owner,
+scrollbar drag passEvents, no nested gutters, and stable actors on sampling.
+Native St APIs and CSS parsing PASS through CJS. tests/test_popup_style.js
+checks actual theme geometry against the system Cinnamon stylesheet for
+root rows, two submenu depths, compact heights and scrollbar width/padding.
+These checks do not render the live Cinnamon session.
+
+Environment: project workspace after home migration.
+No old home paths found in runtime sources, scripts or test harnesses.
+Node/npm were absent from PATH; TypeScript and the JS suite ran through the
+available Node REPL runtime using the existing compiler, without installing
+or changing dependencies. Preferences/configuration files were not modified.
+
+# Explicit popup viewport limit - 2026-10-15
+
+npm run check: PASS (277 JavaScript/TypeScript tests and 40 Python tests).
+The scroll viewport now receives an explicit max-height each time Cinnamon
+runs the menu's native setMaxHeight. The limit subtracts theme insets and a
+small clearance, converting physical dimensions through global.ui_scale.
+A regression covers a 720px monitor with a 32px panel, theme padding, a larger
+monitor and 2x UI scale. These are arithmetic/native API double checks, not
+an actual Cinnamon rendering test.
+The locally installed @local applet inspected during investigation does not
+contain the scroll-container change. The rebuilt public UUID package must
+be installed and loaded before visual validation.
+
+# Responsive popup validation - 2026-10-15
+
+npm run check: PASS (276 JavaScript/TypeScript tests and 40 Python tests).
+The main menu now wraps a native PopupMenuSection in St.ScrollView with
+vertical AUTOMATIC and horizontal NEVER policies. Cinnamon's native
+setMaxHeight constrains the menu for its monitor, panels and UI scale.
+Regression covers the shared scroll container, footer access/activation,
+expanded core submenu, no actor rebuild during sampling, and teardown.
+Actual rendering at 1280x720 and other resolutions remains to be checked in
+a real Cinnamon session; native API doubles do not simulate allocation.
+
+# Publication preparation - 2026-10-07
+
+Version: 0.8.14. UUID: cinnametrics@mykesarria. Author: mykesarria.
+Latest code verification: npm run check PASS, 275 JS tests and 40 Python tests.
+RAM hysteresis boundary regression included. No production alert logic changed.
+Local Linux provider smoke: PASS. Node provider measurement, 20 samples at
+approximately one-second intervals: mean 32.7 ms, maximum 36.7 ms per sample;
+1.69% of one CPU core for the test process. This is not Cinnamon/GJS/UI usage
+and does not establish long-term memory stability.
+Public UUID export/import, session restart and suspend/resume remain pending.
+Previous official validator result below is historical; rerun the current
+upstream validator on the extracted final archive before submission.
+
+# CinnaMetrics public UUID validation - 2026-09-30
+
+UUID: cinnametrics@mykesarria. Author: mykesarria. Version: 0.8.14.
+
+- npm run check: PASS (274 JS/TypeScript tests and 40 Python tests).
+- Public Gettext domain and native settings integration: PASS in automated tests.
+- Official Cinnamon Spices validate-spice script: PASS on the extracted Spices ZIP.
+- Spices archive contains the required screenshot/icon and no compiled MO/PYC files.
+- Shell syntax and Python compilation: PASS.
+- Runtime Cinnamon UI and migration export/import: documented; not executed in this environment.
+
+One obsolete development-only translation test was removed along with the versioned
+@local catalog code. Published translations now use the stable UUID domain.
+
+## Historical validation - 2026-09-21
+
+Release focus: deterministic spike-red priority before sustained severity coloring.
+
+## Automated gates
+
+- `npm run i18n:check`: PASS
+- `npm run typecheck`: PASS
+- `npm test`: PASS — 271 TypeScript/runtime/integration tests
+- `npm run test:prefs`: PASS — 40 Python preferences/model/Gettext tests
+- `npm run build`: PASS
+- `node --check files/cinnametrics@local/applet.js`: PASS
+- `npm run test:live`: PASS — container Linux provider smoke
+- Python `py_compile`: PASS
+- JSON validation: PASS
+- shell syntax validation: PASS
+
+Total automated tests: **311 PASS**.
+
+## 0.8.14 spike-priority regressions
+
+- an abrupt RAM-style rise from 55% to 78% produces both `severity=attention` and `spike=true`;
+- when spike and sustained severity coexist, the panel value temporarily carries only the spike class, so spike red cannot be masked by amber/orange/red sustained styling;
+- the metric icon keeps the sustained severity and never receives the spike class;
+- after the pulse timeout, the spike class is removed and the value restores the current sustained severity;
+- same-snapshot re-render keeps spike visual priority while still refreshing sustained icon severity;
+- an abrupt first transition into critical may pulse once before settling critical;
+- further updates while already critical do not repeatedly pulse solely because critical remains active;
+- popup behavior is unchanged: sustained icon/value coloring only, never pulse animation.
+
+## Retained coverage
+
+All previous CPU/RAM/network/storage/hwmon/GPU/battery, hotplug, Gettext, precision, vertical-panel, sampling/backpressure and adaptive-alert regressions remain PASS. The Linux live smoke is container-only and is not a substitute for a real Cinnamon session or real-hardware soak testing.

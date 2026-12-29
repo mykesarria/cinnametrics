@@ -1,0 +1,75 @@
+# Publicação no Cinnamon Spices
+
+Conta do autor: `mykesarria`. UUID público: `cinnametrics@mykesarria`.
+Versão atual: `0.9.0`. A publicação depende da revisão e aceitação pela equipe do Cinnamon.
+
+## Pacote para enviar
+
+```sh
+npm run check
+python3 scripts/package.py
+```
+
+Use `dist/cinnametrics-spices-v0.9.0.zip` para preparar o Pull Request.
+Ele contém a pasta `cinnametrics@mykesarria/`, com `info.json`, `screenshot.png`,
+README, fontes e `files/cinnametrics@mykesarria/`. As traduções compiladas `.mo`
+são excluídas dessa variante. Os outros ZIPs são para instalação manual e fontes.
+
+`info.json` identifica o autor como `mykesarria`. O ícone quadrado está em
+`files/cinnametrics@mykesarria/icon.png`; sua fonte é `artwork/icon.svg`.
+
+O empacotador deixa fora do ZIP de Spices os `.mo`, a pasta `tools/` (uso de
+desenvolvimento) e as notas internas de `docs/` (`INTERNAL_DOCS` em `scripts/package.py`).
+
+## Capturas
+
+- `screenshot.png`: popup e painel, em inglês.
+- `screenshots/panel.png`: faixa compacta com os indicadores.
+- `screenshots/alerts.png`: alerta com ícone, nome e valor coloridos.
+- `screenshots/organizer-en.png`: organizador em inglês.
+
+## Envio pela conta mykesarria
+
+O título e a descrição em inglês estão em `docs/SPICES-PR.txt`.
+
+### Pendências antes do envio
+
+- [x] Suspender e retomar: Mint 27 (X11 e Wayland) e Mint 22.3 em 2026-12-22. Falta só um computador com bateria (Dell).
+- [x] Reiniciar a sessão e confirmar que as escolhas permanecem salvas (Mint 27 e Mint 22.3, 2026-12-22; Dell, build final, 2026-12-29).
+- [ ] Ler as instruções de revisão do Spices e revisar o código com base nelas: o README do repositório recomenda fortemente (não obriga) para código feito com IA.
+- [ ] Rodar `./validate-spice cinnametrics@mykesarria` no clone atualizado.
+- [x] Verificador de padrões do envio (`linuxmint/github-actions`, pattern-checker): 0 avisos em 2026-12-28, com o programa oficial (90 regras, versão de 2026-12-27). O resultado oficial aparece como comentário no PR.
+
+### Submissão
+
+1. Faça um fork de [linuxmint/cinnamon-spices-applets](https://github.com/linuxmint/cinnamon-spices-applets)
+   para a conta `mykesarria`.
+2. Clone seu fork e crie uma branch para o CinnaMetrics.
+3. Extraia o ZIP de Spices na raiz do clone. Somente a pasta do CinnaMetrics deve ser adicionada.
+4. Na raiz do clone, execute `./validate-spice cinnametrics@mykesarria`.
+   O validador usa Python, Pillow e as ferramentas Gettext `msgfmt` e `xgettext`.
+5. Faça commit e push da branch. Use um título como
+   `cinnametrics@mykesarria: add CinnaMetrics system monitor`.
+6. Abra um Pull Request da sua branch para `linuxmint/cinnamon-spices-applets:master`.
+   Descreva o applet, as dependências opcionais, as versões de Cinnamon testadas
+   e as verificações executadas.
+7. Responda aos comentários da revisão. Após o merge, a infraestrutura atualiza
+   a página e a disponibilidade em Configurações do Sistema → Applets → Baixar.
+
+As atualizações futuras seguem o mesmo processo de Pull Request. Um ZIP publicado
+apenas como GitHub Release não adiciona o applet ao catálogo do Cinnamon Spices.
+
+## Migração das configurações de desenvolvimento
+
+O Cinnamon considera `cinnametrics@local` e `cinnametrics@mykesarria` applets distintos.
+Use **Exportar para um arquivo** no menu das configurações da instância antiga e
+**Importar de um arquivo** na instância nova. Confira a ordem, os formatos e os
+alertas antes de remover a instância antiga. Nenhum arquivo de preferências é
+reescrito pelo applet para realizar essa migração.
+
+## Referências oficiais
+
+- [Estrutura e fluxo de publicação](https://github.com/linuxmint/cinnamon-spices-applets#file-structure)
+- [Validador oficial](https://github.com/linuxmint/cinnamon-spices-applets/blob/master/validate-spice)
+- [Regras para Pull Requests](https://github.com/linuxmint/cinnamon-spices-applets/blob/master/.github/CONTRIBUTING.md)
+- [Critérios de revisão](https://github.com/linuxmint/cinnamon-spices-applets/blob/master/.github/copilot-instructions.md)
