@@ -23,9 +23,8 @@ desenvolvimento) e a pasta `docs/internal/` inteira. Em `docs/` ficam só os doc
 
 ## Capturas
 
-- `screenshot.png`: popup e painel, em inglês.
-- `screenshots/panel.png`: faixa compacta com os indicadores.
-- `screenshots/alerts.png`: alertas reais, com os limites padrão e carga de CPU.
+- `screenshot.png`: montagem de 1600x960 com capturas reais (pulso, organizador, alertas no tema claro e placa de vídeo no escuro).
+- `screenshots/pulse.gif`: placa de vídeo e pulso sob carga real de CPU e GPU; trechos repetidos ou de repouso foram cortados.
 - `screenshots/organizer-en.png`: organizador em inglês.
 
 Refeitas em 2026-12-29 no Cinnamon 6.6.9 isolado (Xephyr), tema Mint-Y.
