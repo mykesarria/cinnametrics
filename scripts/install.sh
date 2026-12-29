@@ -34,5 +34,5 @@ trap - EXIT HUP INT TERM
 if ! "$target/tools/install-translations.sh"; then
     printf '%s\n' 'Warning: global translation catalog install failed; applet-local translations remain available.' >&2
 fi
-printf 'Installed CinnaMetrics 0.9.0. Backup: %s\n' "$backup"
+printf 'Installed CinnaMetrics 0.9.1. Backup: %s\n' "$backup"
 printf 'Save your work, then log out and log in to load the new code.\n'

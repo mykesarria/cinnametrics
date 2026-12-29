@@ -16,7 +16,7 @@ read_value() {
     fi
 }
 
-printf '%s\n' 'CinnaMetrics 0.9.0 - hardware capability diagnostic' '================================================='
+printf '%s\n' 'CinnaMetrics 0.9.1 - hardware capability diagnostic' '================================================='
 printf 'Session type: %s\n' "${XDG_SESSION_TYPE:-unknown}"
 printf 'Kernel: '; uname -r
 if command -v cinnamon >/dev/null 2>&1; then cinnamon --version 2>/dev/null; fi

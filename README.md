@@ -5,6 +5,8 @@ Keep the readings you need in the panel and open the popup for more detail.
 
 ![CinnaMetrics: sudden-rise pulse, panel organizer, alert colors and graphics card readings](screenshot.png)
 
+*The images on this page show the real interface with example data. The readings you get depend on your hardware and driver.*
+
 ## Features
 
 - CPU usage, logical CPU readings, frequency, load and uptime.
@@ -25,12 +27,12 @@ Keep the readings you need in the panel and open the popup for more detail.
 CinnaMetrics is [in review for Cinnamon Spices](https://github.com/linuxmint/cinnamon-spices-applets/pull/9597).
 Until it is there, install it from the [latest release](https://github.com/mykesarria/cinnametrics/releases/latest):
 
-1. Download `cinnametrics-applet-v0.9.0.zip` and open a terminal in the folder where it was saved.
+1. Download `cinnametrics-applet-v0.9.1.zip` and open a terminal in the folder where it was saved.
 2. Extract it for your user and install the translations. Do not use `sudo`.
 
    ```sh
    mkdir -p ~/.local/share/cinnamon/applets
-   unzip -o cinnametrics-applet-v0.9.0.zip -d ~/.local/share/cinnamon/applets
+   unzip -o cinnametrics-applet-v0.9.1.zip -d ~/.local/share/cinnamon/applets
    sh ~/.local/share/cinnamon/applets/cinnametrics@mykesarria/tools/install-translations.sh
    ```
 

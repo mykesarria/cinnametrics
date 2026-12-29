@@ -1,7 +1,7 @@
 # Publicação no Cinnamon Spices
 
 Conta do autor: `mykesarria`. UUID público: `cinnametrics@mykesarria`.
-Versão atual: `0.9.0`. A publicação depende da revisão e aceitação pela equipe do Cinnamon.
+Versão atual: `0.9.1`. A publicação depende da revisão e aceitação pela equipe do Cinnamon.
 
 ## Pacote para enviar
 
@@ -10,7 +10,7 @@ npm run check
 python3 scripts/package.py
 ```
 
-Use `dist/cinnametrics-spices-v0.9.0.zip` para preparar o Pull Request.
+Use `dist/cinnametrics-spices-v0.9.1.zip` para preparar o Pull Request.
 Ele contém a pasta `cinnametrics@mykesarria/`, com `info.json`, `screenshot.png`,
 README, fontes e `files/cinnametrics@mykesarria/`. As traduções compiladas `.mo`
 são excluídas dessa variante. Os outros ZIPs são para instalação manual e fontes.
@@ -23,9 +23,12 @@ desenvolvimento) e a pasta `docs/internal/` inteira. Em `docs/` ficam só os doc
 
 ## Capturas
 
-- `screenshot.png`: montagem de 1600x960 com capturas reais (pulso, organizador, alertas no tema claro e placa de vídeo no escuro).
-- `screenshots/pulse.gif`: placa de vídeo e pulso sob carga real de CPU e GPU; trechos repetidos ou de repouso foram cortados.
-- `screenshots/organizer-en.png`: organizador em inglês.
+- `screenshot.png`: montagem de 1600x960 com telas desenhadas pelo applet a partir de dados de exemplo (pulso, organizador, alertas no tema claro e placa de vídeo no escuro).
+- `screenshots/pulse.gif`: placa de vídeo e pulso com dados de exemplo; a duração de cada etapa foi ajustada.
+- `screenshots/organizer-en.png`: organizador em inglês, com a mesma placa de exemplo.
+
+Os dados de exemplo só substituem as leituras; interface, cores e pulso são do applet. A placa mostrada
+(Radeon RX 9060 XT) não foi testada. Manter o aviso na imagem e no README.
 
 Refeitas em 2026-12-29 no Cinnamon 6.6.9 isolado (Xephyr), tema Mint-Y.
 
