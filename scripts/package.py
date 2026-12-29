@@ -7,6 +7,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import zipfile
@@ -16,6 +17,8 @@ EXCLUDE = {".git", ".agents", ".codex", ".aws", "node_modules", "build", "dist",
 # Working notes and developer helpers that Spices reviewers and users do not need.
 INTERNAL_DOCS = ("docs", "internal")
 SPICES_EXCLUDED_SCRIPTS = {"install.sh", "package.py", "soak-monitor.py"}
+# Manual installation only makes sense on GitHub; Spices does not accept external downloads.
+GITHUB_ONLY = re.compile(r"<!-- github-only -->\n.*?<!-- /github-only -->\n\n?", re.DOTALL)
 DEFAULT_SOURCE_DATE_EPOCH = 946684800  # 2000-01-01 UTC; stable when the environment does not provide one.
 
 def archive_timestamp() -> tuple[int, int, int, int, int, int]:
@@ -26,6 +29,13 @@ def archive_timestamp() -> tuple[int, int, int, int, int, int]:
         raise RuntimeError("SOURCE_DATE_EPOCH must be an integer Unix timestamp") from exc
     dt = datetime.fromtimestamp(max(epoch, 315532800), tz=timezone.utc)  # ZIP cannot represent dates before 1980.
     return (dt.year, dt.month, dt.day, dt.hour, dt.minute, dt.second - dt.second % 2)
+
+
+def spices_readme(text: str) -> str:
+    result = GITHUB_ONLY.sub("", text)
+    if "github-only" in result:
+        raise RuntimeError("Unbalanced github-only markers in README.md")
+    return result
 
 
 def archive(destination: Path, base: Path, prefix: str, *, spices: bool = False) -> None:
@@ -48,7 +58,10 @@ def archive(destination: Path, base: Path, prefix: str, *, spices: bool = False)
             info.compress_type = zipfile.ZIP_DEFLATED
             mode = 0o755 if path.suffix in {".sh", ".py"} else 0o644
             info.external_attr = (0o100000 | mode) << 16
-            out.writestr(info, path.read_bytes(), compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+            data = path.read_bytes()
+            if spices and relative.as_posix() == "README.md":
+                data = spices_readme(data.decode("utf-8")).encode("utf-8")
+            out.writestr(info, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
     with zipfile.ZipFile(destination) as check:
         bad = check.testzip()
         if bad is not None:

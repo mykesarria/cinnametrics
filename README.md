@@ -18,6 +18,38 @@ Keep the readings you need in the panel and open the popup for more detail.
 
 ![CinnaMetrics popup](screenshot.png)
 
+<!-- github-only -->
+## Installation
+
+CinnaMetrics is [in review for Cinnamon Spices](https://github.com/linuxmint/cinnamon-spices-applets/pull/9597).
+Until it is there, install it from the [latest release](https://github.com/mykesarria/cinnametrics/releases/latest):
+
+1. Download `cinnametrics-applet-v0.9.0.zip` and open a terminal in the folder where it was saved.
+2. Extract it for your user and install the translations. Do not use `sudo`.
+
+   ```sh
+   mkdir -p ~/.local/share/cinnamon/applets
+   unzip -o cinnametrics-applet-v0.9.0.zip -d ~/.local/share/cinnamon/applets
+   sh ~/.local/share/cinnamon/applets/cinnametrics@mykesarria/tools/install-translations.sh
+   ```
+
+3. Open **System Settings → Applets**, select **CinnaMetrics** and add it to the panel.
+
+To update, repeat steps 1 and 2 with the new file, then log out and back in.
+
+### Switching to the Cinnamon Spices version
+
+Cinnamon does not offer updates for a copy installed by hand. Once CinnaMetrics is
+available in **System Settings → Applets → Download**, delete the manual copy and
+install it from there:
+
+```sh
+rm -r ~/.local/share/cinnamon/applets/cinnametrics@mykesarria
+```
+
+This keeps your settings. Uninstalling it in the Applets window would erase them.
+<!-- /github-only -->
+
 ## Using the applet
 
 Right-click CinnaMetrics and choose **Configure**. The **Panel** page opens the
