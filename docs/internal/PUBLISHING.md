@@ -34,12 +34,15 @@ Refeitas em 2026-12-29 no Cinnamon 6.6.9 isolado (Xephyr), tema Mint-Y.
 
 O título e a descrição em inglês estão em [SPICES-PR.md](SPICES-PR.md).
 
+Enviado em 2026-12-29: [linuxmint/cinnamon-spices-applets#9597](https://github.com/linuxmint/cinnamon-spices-applets/pull/9597),
+branch `add-cinnametrics` do fork `mykesarria/cinnamon-spices-applets`.
+
 ### Pendências antes do envio
 
 - [x] Suspender e retomar: Mint 27 (X11 e Wayland) e Mint 22.3 em 2026-12-22. Dell (notebook, na tomada) em 2026-12-29: 74 s suspenso, leituras de volta e nenhum erro.
 - [x] Reiniciar a sessão e confirmar que as escolhas permanecem salvas (Mint 27 e Mint 22.3, 2026-12-22; Dell, build final, 2026-12-29).
-- [ ] Ler as instruções de revisão do Spices e revisar o código com base nelas: o README do repositório recomenda fortemente (não obriga) para código feito com IA.
-- [ ] Rodar `./validate-spice cinnametrics@mykesarria` no clone atualizado.
+- [x] Ler as instruções de revisão do Spices e revisar o código com base nelas: o README do repositório recomenda fortemente (não obriga) para código feito com IA.
+- [x] Rodar `./validate-spice cinnametrics@mykesarria` no clone atualizado (2026-12-29, sem erros).
 - [x] Verificador de padrões do envio (`linuxmint/github-actions`, pattern-checker): 0 avisos em 2026-12-28, com o programa oficial (90 regras, versão de 2026-12-27). O resultado oficial aparece como comentário no PR.
 
 ### Submissão
