@@ -336,8 +336,8 @@ msgstr "Download: nome no tema do sistema"
 msgid "Driver"
 msgstr "Driver"
 
-msgid "Dynamic CPU, RAM, GPU, battery, storage, network and Linux hwmon metrics with user-selectable order, formats and icons."
-msgstr "Métricas dinâmicas de CPU, RAM, GPU, bateria, armazenamento, rede e hwmon do Linux, com ordem, formatos e ícones selecionáveis pelo usuário."
+msgid "System monitor for the panel: CPU, memory, temperature, network, storage, GPU, battery and hardware sensors. Choose which readings to show, their order and format."
+msgstr "Monitor do sistema para o painel: CPU, memória, temperatura, rede, armazenamento, GPU, bateria e sensores de hardware. Escolha quais leituras mostrar, a ordem e o formato."
 
 msgid "Each metric can override this choice in the panel list."
 msgstr "Cada métrica pode sobrescrever esta escolha na lista do painel."

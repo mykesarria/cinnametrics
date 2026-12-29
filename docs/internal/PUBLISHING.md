@@ -25,16 +25,18 @@ desenvolvimento) e a pasta `docs/internal/` inteira. Em `docs/` ficam só os doc
 
 - `screenshot.png`: popup e painel, em inglês.
 - `screenshots/panel.png`: faixa compacta com os indicadores.
-- `screenshots/alerts.png`: alerta com ícone, nome e valor coloridos.
+- `screenshots/alerts.png`: alertas reais, com os limites padrão e carga de CPU.
 - `screenshots/organizer-en.png`: organizador em inglês.
+
+Refeitas em 2026-12-29 no Cinnamon 6.6.9 isolado (Xephyr), tema Mint-Y.
 
 ## Envio pela conta mykesarria
 
-O título e a descrição em inglês estão em [SPICES-PR.txt](SPICES-PR.txt).
+O título e a descrição em inglês estão em [SPICES-PR.md](SPICES-PR.md).
 
 ### Pendências antes do envio
 
-- [x] Suspender e retomar: Mint 27 (X11 e Wayland) e Mint 22.3 em 2026-12-22. Falta só um computador com bateria (Dell).
+- [x] Suspender e retomar: Mint 27 (X11 e Wayland) e Mint 22.3 em 2026-12-22. Dell (notebook, na tomada) em 2026-12-29: 74 s suspenso, leituras de volta e nenhum erro.
 - [x] Reiniciar a sessão e confirmar que as escolhas permanecem salvas (Mint 27 e Mint 22.3, 2026-12-22; Dell, build final, 2026-12-29).
 - [ ] Ler as instruções de revisão do Spices e revisar o código com base nelas: o README do repositório recomenda fortemente (não obriga) para código feito com IA.
 - [ ] Rodar `./validate-spice cinnametrics@mykesarria` no clone atualizado.

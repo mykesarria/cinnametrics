@@ -317,9 +317,6 @@ msgstr ""
 msgid "Driver"
 msgstr ""
 
-msgid "Dynamic CPU, RAM, GPU, battery, storage, network and Linux hwmon metrics with user-selectable order, formats and icons."
-msgstr ""
-
 msgid "Each metric can override this choice in the panel list."
 msgstr ""
 
@@ -921,6 +918,9 @@ msgid "System - uptime"
 msgstr ""
 
 msgid "System icon theme"
+msgstr ""
+
+msgid "System monitor for the panel: CPU, memory, temperature, network, storage, GPU, battery and hardware sensors. Choose which readings to show, their order and format."
 msgstr ""
 
 msgid "Temperature"

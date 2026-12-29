@@ -36,9 +36,9 @@ shader/engine utilization measurement. Requested and actual clocks are shown
 separately. Wi-Fi quality is an estimate. Sensor availability and accuracy depend
 on the kernel, driver and firmware.
 
-Alert levels color the name, icon and value in the popup. In the panel, the red
-spike pulse lasts 700 ms in subtle mode or 1000 ms in normal mode. Thresholds and
-alert behavior can be configured in **Alerts**.
+Yellow, orange and red mark increasing alert levels, in the panel and in the popup.
+A sudden rise makes the reading flash red briefly in the panel. Thresholds, colors
+and the flash can be changed or turned off in **Alerts**.
 
 
 ## Requirements

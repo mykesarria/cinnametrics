@@ -16,13 +16,15 @@ Keep the readings you need in the panel and open the popup for more detail.
 - Sustained alert colors and a brief red pulse for sudden increases.
 - Horizontal and vertical panel layouts; English and Brazilian Portuguese translations.
 
-![CinnaMetrics popup with GPU readings](screenshot.png)
+![CinnaMetrics popup](screenshot.png)
 
 ## Using the applet
 
 Right-click CinnaMetrics and choose **Configure**. The **Panel** page opens the
 organizer, where you can change order and per-reading display options. **Popup**,
 **Appearance**, **Alerts** and **Advanced** contain the other preferences.
+
+![Panel organizer](screenshots/organizer-en.png)
 
 The default sampling interval is 5 seconds. CPU usage and traffic rates need two
 samples; a short startup sample establishes their baseline. Missing or unsupported
@@ -38,11 +40,11 @@ shader/engine utilization measurement. Requested and actual clocks are shown
 separately. Wi-Fi quality is an estimate. Sensor availability and accuracy depend
 on the kernel, driver and firmware.
 
-Alert levels color the name, icon and value in the popup. In the panel, the red
-spike pulse lasts 700 ms in subtle mode or 1000 ms in normal mode. Thresholds and
-alert behavior can be configured in **Alerts**.
+Yellow, orange and red mark increasing alert levels, in the panel and in the popup.
+A sudden rise makes the reading flash red briefly in the panel. Thresholds, colors
+and the flash can be changed or turned off in **Alerts**.
 
-[Alert example](screenshots/alerts.png) · [Panel organizer in English](screenshots/organizer-en.png)
+![CPU, temperature and RAM alerts](screenshots/alerts.png)
 
 ## Requirements
 
